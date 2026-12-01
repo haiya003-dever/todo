@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>todoList</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=East+Sea+Dokdo&family=Gaegu&family=Yeon+Sung&display=swap"
+      rel="stylesheet"
+    />
+    <script src="js/jquery-4.0.0.min.js"></script>
+    <style>
+      * {
+        margin: 0px;
+        padding: 0px;
+        box-sizing: border-box;
+        word-break: keep-all;
+      }
+      ul {
+        list-style: none;
+      }
+      body {
+        height: 100vh;
+        overflow: hidden;
+        width: 100%;
+        color: #fff;
+      }
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        cursor: pointer;
+      }
+
+      /*container*/
+      #container {
+        width: 600px;
+        height: 80%;
+        background-color: #2e170a;
+        box-shadow: 10px 10px 100px #fff;
+        padding: 50px 0px;
+        text-align: center;
+        position: Absolute;
+        display: none;
+        left: 300px;
+        top: 80px;
+        border-top-left-radius: 100px;
+        border-bottom-right-radius: 100px;
+        border-top-right-radius: 30px;
+        border-bottom-left-radius: 30px;
+        font-size: 25px;
+        font-family: "East Sea Dokdo", sans-serif;
+        overflow-y: auto;
+        font-weight: normal;
+        z-index: 20;
+      }
+      h2 {
+        margin-bottom: 20px;
+        font-size: 50px;
+
+        font-weight: normal;
+      }
+      /*tabs*/
+      .tabs {
+        display: flex;
+        justify-content: center;
+        border-top: 1px solid #813c0d;
+        border-bottom: 1px solid #813c0d;
+        margin: 20px 0px;
+      }
+      .tabs li {
+        padding: 20px;
+        cursor: pointer;
+      }
+      .tabs li.on {
+        color: #813c0d;
+        font-weight: bold;
+      }
+      /*task*/
+      .task {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px 30px;
+        font-family: "Gaegu", sans-serif;
+      }
+      /*취소선*/
+      .task-done {
+        text-decoration: line-through;
+      }
+      .txt {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        justify-content: center;
+      }
+      /*입력창*/
+      input {
+        font-size: 20px;
+        font-family: "Gaegu", sans-serif;
+        font-weight: bold;
+        border: none;
+      }
+      #user:focus {
+        outline: 3px solid #d3a36c;
+        /* border-color: #fff; */
+        border-radius: 2px;
+      }
+      /*버튼*/
+      button {
+        padding: 3px 5px;
+        font-family: "Gaegu", sans-serif;
+        font-weight: bold;
+        font-size: 20px;
+        border: none;
+        background-color: #2e170a;
+        color: white;
+        /* transition: 0.2s; */
+      }
+      button:hover {
+        background-color: white;
+        color: #2e170a;
+        cursor: pointer;
+        border-radius: 10px;
+      }
+      /*scrollbar*/
+      #container::-webkit-scrollbar {
+        width: 8px;
+      }
+
+      /* 스크롤바 배경 */
+      #container::-webkit-scrollbar-track {
+        background: #d3a36c;
+        border-radius: 10px;
+      }
+
+      /* 움직이는 스크롤바 */
+      #container::-webkit-scrollbar-thumb {
+        background: #70452a;
+        border-radius: 10px;
+
+        cursor: pointer;
+      }
+
+      /* 마우스를 올렸을 때 */
+      #container::-webkit-scrollbar-thumb:hover {
+        background: #4a2c1a;
+      }
+      /**/
+      #taskBoard {
+        padding-bottom: 50px;
+      }
+
+      /*.wrap button*/
+      .wrap button {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <img class="bg1" src="img/background1.png" />
+    <!-- <img class="bg2" src="img/background1.gif" /> -->
+    <div id="container">
+      <section>
+        <h2>오늘의 할일</h2>
+        <div class="txt">
+          <input
+            id="user"
+            placeholder="추가할 일정"
+            onKeyPress="if(event.keyCode == 13){add.click()} "
+          />
+
+          <button id="add">추가</button>
+        </div>
+      </section>
+      <section>
+        <ul class="tabs">
+          <li id="all" class="on">모두</li>
+          <li id="going">진행중</li>
+          <li id="done">끝남</li>
+        </ul>
+        <div id="taskBoard">
+          <!-- <div class="task">
+            <div>1</div>
+            <div>
+              <button>check</button>
+              <button id="delete">delete</button>
+            </div>
+          </div> -->
+        </div>
+      </section>
+      <div class="wrap">
+        <button id="completeAll">전체 완료</button>
+        <button id="deleteAll">전체 삭제</button>
+      </div>
+    </div>
+
+    <script src="js/custom.js"></script>
+  </body>
+</html>
