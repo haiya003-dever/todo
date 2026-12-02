@@ -63,6 +63,7 @@ function render() {
   } else {
     img.src = "img/background2.png";
   }
+
   if (taskList.length > 0) {
     completeAll.style.display = "inline-block";
     deleteAll.style.display = "inline-block";
@@ -150,7 +151,7 @@ function filter(tab) {
 }
 
 $(function () {
-  $(".open button").on("click", function () {
+  $(".open img").on("click", function () {
     $("#container").show();
     render();
   });
