@@ -56,12 +56,13 @@ function render() {
     taskBoard.innerHTML += card; //전에 입력한 것도 출력하려면 누적
   });
 
-  if (taskList.length === 0 || taskList.every((task) => task.isComplete)) {
+  if ($("#container section").is(":hidden") || taskList.length === 0) {
+    img.src = "img/background1.png";
+  } else if (taskList.every((task) => task.isComplete)) {
     img.src = "img/background3.png";
   } else {
     img.src = "img/background2.png";
   }
-
   if (taskList.length > 0) {
     completeAll.style.display = "inline-block";
     deleteAll.style.display = "inline-block";
@@ -149,7 +150,12 @@ function filter(tab) {
 }
 
 $(function () {
-  $("img").on("click", function () {
+  $(".open button").on("click", function () {
     $("#container").show();
+    render();
+  });
+  $(".close button").on("click", function () {
+    $("#container").hide();
+    render();
   });
 });

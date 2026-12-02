@@ -24,6 +24,7 @@
         overflow: hidden;
         width: 100%;
         color: #fff;
+        position: relative;
       }
       img {
         width: 100%;
@@ -106,7 +107,7 @@
         border-radius: 2px;
       }
       /*버튼*/
-      button {
+      #container button {
         padding: 3px 5px;
         font-family: "Gaegu", sans-serif;
         font-weight: bold;
@@ -116,7 +117,7 @@
         color: white;
         /* transition: 0.2s; */
       }
-      button:hover {
+      #container button:hover {
         background-color: white;
         color: #2e170a;
         cursor: pointer;
@@ -154,6 +155,41 @@
       .wrap button {
         display: none;
       }
+      /*fire*/
+      /* .open {
+        width: 400px;
+        position: absolute;
+        bottom: 10px;
+        left: 10px;
+      } */
+      /*open*/
+      .open {
+        width: 200px;
+        height: 50px;
+        position: absolute;
+        left: 550px;
+        bottom: 250px;
+      }
+      .open button {
+        padding: 5px 10px;
+        border: none;
+        font-family: "East Sea Dokdo", sans-serif;
+        font-size: 30px;
+        /* font-weight: bold; */
+        border-radius: 10px;
+        background-color: #2e170a;
+        color: white;
+        cursor: pointer;
+      }
+      .open button:hover {
+        background-color: #fff;
+        color: #2e170a;
+      }
+      .close {
+        position: absolute;
+        top: 30px;
+        right: 30px;
+      }
     </style>
   </head>
   <body>
@@ -176,7 +212,7 @@
         <ul class="tabs">
           <li id="all" class="on">모두</li>
           <li id="going">진행중</li>
-          <li id="done">끝남</li>
+          <li id="done">완료</li>
         </ul>
         <div id="taskBoard">
           <!-- <div class="task">
@@ -192,8 +228,16 @@
         <button id="completeAll">전체 완료</button>
         <button id="deleteAll">전체 삭제</button>
       </div>
+      <div class="close">
+        <button>닫기</button>
+      </div>
     </div>
-
+    <div class="open">
+      <button>할 일 추가하기!</button>
+    </div>
+    <!-- <div class="open">
+      <img src="img/fire.gif" alt="불" />
+    </div> -->
     <script src="js/custom.js"></script>
   </body>
 </html>
